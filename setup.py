@@ -37,7 +37,7 @@ setup(
             "smbus2",
             "spidev==3.5",
             "wxPython==4.0.4",
-            # Particle sensor parity additions
+            # Added sensors (VEML7700, PM25AQI, HDC302x, LPS35HW, ADS1115 and others)
             "adafruit-circuitpython-veml7700",
             "adafruit-circuitpython-pm25",
             "adafruit-circuitpython-hdc302x",

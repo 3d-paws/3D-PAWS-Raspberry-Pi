@@ -17,10 +17,10 @@ class ShowData(wx.Dialog):
         variables = helper_functions.getVariables()
         test_toggle = variables[0]
         # Grab the most recent data file and read its lines into a list
-        # Particle parity sensors aren't in the recordings file, so read their own daily file
-        self.particle_sensor = self.sensor in helper_functions.PARTICLE_SENSORS
-        if self.particle_sensor:
-            script = helper_functions.PARTICLE_SENSORS[self.sensor]
+        # Added sensors aren't in the recordings file, so read their own daily file
+        self.own_file = self.sensor in helper_functions.EXTRA_SENSORS
+        if self.own_file:
+            script = helper_functions.EXTRA_SENSORS[self.sensor]
             if test_toggle == "true":
                 list_of_files = glob.glob('/home/pi/data/tests/' + script + '/' + script + '_*.dat')
             else:
@@ -67,7 +67,7 @@ class ShowData(wx.Dialog):
         # Show data for the correct sensor
         if self.data == False:
             vbox.Add(wx.StaticText(scrolled_panel, label=self.content[0]), flag=wx.ALIGN_CENTER|wx.LEFT|wx.RIGHT, border=20)
-        elif self.particle_sensor:
+        elif self.own_file:
             # Test lines are "<timestamp> <values...>"; daily lines are "<year mon day hour min> <interval> <values...>"
             test_file = "_" in self.content[-1].split(" ")[0]
             time_fields = 1 if test_file else 5

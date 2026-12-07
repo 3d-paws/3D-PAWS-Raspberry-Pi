@@ -31,8 +31,8 @@ def checkFile(sensor):
     return False
 
 
-# Read a Particle parity sensor's temporary file and save the reading to its daily .dat file
-def checkParticleFile(sensor):
+# Read an added sensor's temporary file and save the reading to its daily .dat file
+def checkSensorFile(sensor):
     info = checkFile(sensor)
     if info:
         values = info[5:]
@@ -100,8 +100,8 @@ if test_toggle == "false":
             add("mslp", data[2])
 
     # bmp_bme.py reads a BMP581 when no older sensor is connected; if the BMP581 job is also on, it is the
-    # same chip, so its reading goes to its daily file (checkParticleFile) but not to CHORDS a second time
-    bmp581 = checkParticleFile("bmp581")
+    # same chip, so its reading goes to its daily file (checkSensorFile) but not to CHORDS a second time
+    bmp581 = checkSensorFile("bmp581")
     if bmp581 and not (bm and bm[5] == "bmp581"):
         n = 2 if bm else 1
         add("bp%d" % n, bmp581[7], 300, 1100)
@@ -121,23 +121,23 @@ if test_toggle == "false":
             add("%sh1" % prefix, data[6], 0, 100)
 
     # Likewise humidity.py reads an SHT45 when there is no HTU21D or SHT31
-    sht45 = checkParticleFile("sht45")
+    sht45 = checkSensorFile("sht45")
     if sht45 and not (humidity and humidity[5] == "sht45"):
         n = 2 if humidity and humidity[5] != "htu" else 1
         add("st%d" % n, sht45[6], -40, 60)
         add("sh%d" % n, sht45[7], 0, 100)
 
-    hdc302x = checkParticleFile("hdc302x")
+    hdc302x = checkSensorFile("hdc302x")
     if hdc302x:
         add("hdt1", hdc302x[5], -40, 60)
         add("hdh1", hdc302x[6], 0, 100)
 
-    hih8000 = checkParticleFile("hih8000")
+    hih8000 = checkSensorFile("hih8000")
     if hih8000:
         add("ht2", hih8000[5], -40, 60)
         add("hh2", hih8000[6], 0, 100)
 
-    lps35hw = checkParticleFile("lps35hw")
+    lps35hw = checkSensorFile("lps35hw")
     if lps35hw:
         add("lpp1", lps35hw[5], 300, 1100)
         add("lpt1", lps35hw[6], -40, 60)
@@ -167,37 +167,37 @@ if test_toggle == "false":
             add("si1", data[10], 0, 16000)
             add("su1", data[11], 0, 1000)
 
-    veml7700 = checkParticleFile("veml7700")
+    veml7700 = checkSensorFile("veml7700")
     if veml7700:
         add("vlx", veml7700[5], 0, 150000)
 
-    b_lux_v30b = checkParticleFile("b_lux_v30b")
+    b_lux_v30b = checkSensorFile("b_lux_v30b")
     if b_lux_v30b:
         add("blx", b_lux_v30b[5], 0, 200000)
 
     # Named like the Particle SensorTesting firmware (sensor 1)
-    bh1750 = checkParticleFile("bh1750")
+    bh1750 = checkSensorFile("bh1750")
     if bh1750:
         add("dfrl1", bh1750[5], 0, 70000)
 
-    pyranometer = checkParticleFile("pyranometer")
+    pyranometer = checkSensorFile("pyranometer")
     if pyranometer:
         add("sr", pyranometer[5], 0, 2000)
 
-    pm25aqi = checkParticleFile("pm25aqi")
+    pm25aqi = checkSensorFile("pm25aqi")
     if pm25aqi:
         url += "&pm1e10=%d&pm1e25=%d&pm1e100=%d" % (float(pm25aqi[5]), float(pm25aqi[6]), float(pm25aqi[7]))
 
-    maxbotix = checkParticleFile("maxbotix")
+    maxbotix = checkSensorFile("maxbotix")
     if maxbotix:
         add("sg", maxbotix[5])
 
-    tinovi_leaf = checkParticleFile("tinovi_leaf")
+    tinovi_leaf = checkSensorFile("tinovi_leaf")
     if tinovi_leaf:
         add("tlww", tinovi_leaf[5])
         add("tlwt", tinovi_leaf[6], -40, 60)
 
-    tinovi_soil = checkParticleFile("tinovi_soil")
+    tinovi_soil = checkSensorFile("tinovi_soil")
     if tinovi_soil:
         add("tsme25", tinovi_soil[5])
         add("tsmec", tinovi_soil[6])
@@ -205,7 +205,7 @@ if test_toggle == "false":
         add("tsmvwc", tinovi_soil[8])
 
     # 2 temperatures followed by 5 soil moisture zones
-    tinovi_multi_soil = checkParticleFile("tinovi_multi_soil")
+    tinovi_multi_soil = checkSensorFile("tinovi_multi_soil")
     if tinovi_multi_soil:
         for i in range(2):
             add("tmsmt%d" % (i+1), tinovi_multi_soil[5+i], -40, 60)
@@ -213,14 +213,14 @@ if test_toggle == "false":
             add("tmsms%d" % (i+1), tinovi_multi_soil[7+i])
 
     # Already labeled dst<channel>=<temp>
-    ds18b20 = checkParticleFile("ds18b20")
+    ds18b20 = checkSensorFile("ds18b20")
     if ds18b20:
         for reading in ds18b20[5:]:
             name, value = reading.split("=")
             add(name, value, -40, 60)
 
     # SEN66, gas, and weighing rain gauge names follow the Particle SensorTesting firmware (sensor 1)
-    sen66 = checkParticleFile("sen66")
+    sen66 = checkSensorFile("sen66")
     if sen66:
         add("s66-Pm1p0-1", sen66[5], 0, 1000)
         add("s66-Pm2p5-1", sen66[6], 0, 1000)
@@ -233,13 +233,13 @@ if test_toggle == "false":
         add("s66-co2-1", sen66[13], 0, 40000)
 
     # Already labeled <gas>=<value>
-    multigas = checkParticleFile("multigas")
+    multigas = checkSensorFile("multigas")
     if multigas:
         for reading in multigas[5:]:
             gas, value = reading.split("=")
             add("dfrg-%s-1" % gas, value, 0, 10000)
 
-    weighing_rain = checkParticleFile("weighing_rain")
+    weighing_rain = checkSensorFile("weighing_rain")
     if weighing_rain:
         add("wrg-1", weighing_rain[5], 0, 1000)
 

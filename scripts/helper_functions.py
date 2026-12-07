@@ -8,9 +8,9 @@
 
 import datetime, re, sys, os, board, busio
 
-# Sensors added for Particle data logger parity -> GUI name: script/output name
+# Sensors added beyond the original station set, each with its own daily file -> GUI name: script/output name
 # Used by upkeep/environment.py (cron jobs) and gui/data_modal.py (data display)
-PARTICLE_SENSORS = {
+EXTRA_SENSORS = {
 	"BMP581 sensor": "bmp581",
 	"SHT45 sensor": "sht45",
 	"B-LUX-V30B sensor": "b_lux_v30b",
@@ -26,8 +26,8 @@ PARTICLE_SENSORS = {
 # Gases a DFRobot MultiGasSensor probe can measure, in the column order of the multigas daily file (O2 is %vol, the rest ppm)
 MULTIGAS_GASES = ["o2", "co", "h2s", "no2", "o3", "cl2", "nh3", "h2", "hcl", "so2", "hf", "ph3"]
 
-# Column names for each Particle parity sensor's daily .dat file (written by upkeep/report.py)
-PARTICLE_COLUMNS = {
+# Column names for each added sensor's daily .dat file (written by upkeep/report.py)
+EXTRA_COLUMNS = {
 	"bmp581": "temp_c  pres_hpa  slp_hpa  alt_m",
 	"sht45": "temp_c  rh_pct",
 	"veml7700": "lux",
@@ -53,14 +53,14 @@ def isManualRun():
 	return sys.stdin is not None and sys.stdin.isatty()
 
 
-# Append one reading of a Particle parity sensor to its daily file
+# Append one reading of an added sensor to its daily file
 def recordSensor(sensor, values):
 	interval = getCron()[0]
 	now = datetime.datetime.now(datetime.timezone.utc)
 	filename = create_filename('data/', '%s_%4d_%02d_%02d.dat' %(sensor, now.year, now.month, now.day))
 	with open(filename, 'a') as file:
 		if os.path.getsize(filename) == 0:
-			file.write("year  mon  day  hour  min  int  " + PARTICLE_COLUMNS[sensor] + "\n")
+			file.write("year  mon  day  hour  min  int  " + EXTRA_COLUMNS[sensor] + "\n")
 		line = "%4.4d %4.02d %4.02d %5.02d %4.02d %4d" % (now.year, now.month, now.day, now.hour, now.minute, interval)
 		file.write(line + "".join(" %10.2f" % float(v) for v in values) + "\n")
 

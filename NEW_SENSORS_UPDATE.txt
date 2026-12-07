@@ -1,5 +1,5 @@
 ================================================================================
-  3D-PAWS Raspberry Pi — Particle Sensor Parity Update
+  3D-PAWS Raspberry Pi — New Sensors Update
   Prepared: 2026-05-15
   Contact:  wnicewonger@ucar.edu
 ================================================================================
@@ -62,7 +62,7 @@ MODIFIED files:
                                   On/Off button, cron job, or dashboard tile),
                                   plus the Dashboard button
   scripts/gui/data_modal.py     — "Data" button shows readings for the new sensors
-  scripts/helper_functions.py   — PARTICLE_SENSORS list (GUI name -> script name)
+  scripts/helper_functions.py   — EXTRA_SENSORS list (GUI name -> script name)
   scripts/upkeep/environment.py — Creates a cron job for each new sensor (off by
                                   default) so the GUI On/Off buttons work
   setup.py                      — New Python package dependencies added
@@ -205,8 +205,8 @@ and want the changes to go out to all stations via the normal update path.
 
 Step 1 — On your Mac, commit and push the changes:
   cd /Users/wnicewonger/Desktop/3D-PAWS-Raspberry-Pi
-  git add scripts/ setup.py PARTICLE_SENSOR_UPDATE.txt
-  git commit -m "Add Particle sensor parity: 14 new sensor scripts"
+  git add scripts/ setup.py NEW_SENSORS_UPDATE.txt
+  git commit -m "Add 14 new sensor scripts"
   git push
 
 Step 2 — SSH into the Pi:
